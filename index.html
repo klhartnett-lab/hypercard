@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HyperCard - Minimal Stack</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="stack-info">
+          <h1 id="stack-name">New Stack</h1>
+          <button id="rename-stack" type="button">Rename Stack</button>
+        </div>
+        <div class="nav-controls">
+          <button id="first-card" type="button">First</button>
+          <button id="prev-card" type="button">Prev</button>
+          <button id="next-card" type="button">Next</button>
+          <button id="last-card" type="button">Last</button>
+          <button id="new-card" type="button">New Card</button>
+          <button id="delete-card" type="button">Delete Card</button>
+        </div>
+      </header>
+      <main>
+        <section class="toolbar">
+          <button id="mode-toggle" type="button">Switch to Edit</button>
+          <button id="add-field" type="button">Add Field</button>
+          <button id="add-button" type="button">Add Button</button>
+          <span id="card-indicator">Card 1 of 1</span>
+        </section>
+        <section id="card" class="card" aria-live="polite"></section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  background: #f5f5f7;
+  color: #222;
+}
+
+#app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stack-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stack-info h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.nav-controls,
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar {
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.toolbar span {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+button {
+  border: 1px solid #c7c7c7;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  min-height: 420px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.field-row textarea {
+  flex: 1;
+  min-height: 80px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.field-row textarea[readonly] {
+  background: #f3f3f3;
+}
+
+.field-row .delete-field {
+  background: #ffecec;
+  border-color: #f0b2b2;
+  color: #a00000;
+  padding: 6px 10px;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-button {
+  border-radius: 999px;
+}
+
+.hint {
+  font-size: 13px;
+  color: #666;
+  margin-top: -6px;
+}
+
+.empty-state {
+  color: #666;
+  font-style: italic;
+}
