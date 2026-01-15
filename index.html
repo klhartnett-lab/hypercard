@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HyperCard Lite</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="logo">HyperCard Lite</div>
+      <div class="stack-name" id="stack-name">Untitled Stack</div>
+    </header>
+
+    <main class="layout">
+      <section class="card-area">
+        <div class="card">
+          <input
+            id="card-title"
+            class="card-title"
+            type="text"
+            placeholder="Card title"
+            autocomplete="off"
+          />
+          <textarea
+            id="card-body"
+            class="card-body"
+            placeholder="Type your card content here..."
+          ></textarea>
+          <div class="card-buttons" id="card-buttons"></div>
+        </div>
+
+        <div class="toolbar">
+          <button id="prev-card" class="ghost">◀ Prev</button>
+          <button id="next-card" class="ghost">Next ▶</button>
+          <div class="divider"></div>
+          <button id="new-card">New Card</button>
+          <button id="duplicate-card">Duplicate</button>
+          <button id="delete-card" class="danger">Delete</button>
+          <div class="divider"></div>
+          <button id="add-button" class="ghost">Add Button</button>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>Cards</h2>
+          <ol id="card-list" class="card-list"></ol>
+        </div>
+
+        <div class="panel">
+          <h2>Buttons</h2>
+          <div id="button-list" class="button-list empty">
+            No buttons on this card yet.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Storage</h2>
+          <p>
+            Changes save automatically to your browser using localStorage.
+          </p>
+          <button id="reset-stack" class="ghost">Reset Stack</button>
+          <div id="save-status" class="save-status">All changes saved.</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      Inspired by classic HyperCard stacks, simplified for the web.
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
