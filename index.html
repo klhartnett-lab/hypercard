@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HyperCard Web Prototype</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        background: #f4f3ef;
+        color: #1f1f1f;
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .app {
+        width: min(720px, 92vw);
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 24px 48px rgba(28, 28, 28, 0.12);
+        padding: 32px;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 24px;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+
+      .stack-label {
+        font-size: 0.9rem;
+        color: #6b6b6b;
+      }
+
+      .card-stack {
+        position: relative;
+        min-height: 240px;
+        margin-bottom: 24px;
+      }
+
+      .card {
+        display: none;
+        border: 2px solid #1f1f1f;
+        border-radius: 12px;
+        padding: 24px;
+        background: #fffdf7;
+        min-height: 240px;
+      }
+
+      .card.active {
+        display: block;
+      }
+
+      .card h2 {
+        margin-top: 0;
+      }
+
+      .card-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      button {
+        font: inherit;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid #1f1f1f;
+        background: #f7f0e5;
+        cursor: pointer;
+      }
+
+      button:focus {
+        outline: 3px solid #1f1f1f;
+        outline-offset: 2px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      #card-indicator {
+        font-size: 0.95rem;
+        color: #6b6b6b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>HyperCard Web Prototype</h1>
+        <span class="stack-label">Stack: Demo Cards</span>
+      </header>
+
+      <main class="card-stack">
+        <section class="card active" data-card="1">
+          <h2>Card 1</h2>
+          <p>Welcome to the stack. Each card holds its own content and buttons.</p>
+          <div class="card-buttons">
+            <button type="button">Show Notes</button>
+            <button type="button">Open Drawer</button>
+          </div>
+        </section>
+
+        <section class="card" data-card="2">
+          <h2>Card 2</h2>
+          <p>Cards can be focused on a topic, like a checklist or quick prompt.</p>
+          <div class="card-buttons">
+            <button type="button">Toggle Checklist</button>
+            <button type="button">Add Reminder</button>
+          </div>
+        </section>
+
+        <section class="card" data-card="3">
+          <h2>Card 3</h2>
+          <p>Buttons invite actions, while the stack keeps navigation simple.</p>
+          <div class="card-buttons">
+            <button type="button">Review Timeline</button>
+            <button type="button">Go To Index</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="nav">
+        <button id="prev-card" type="button">Previous</button>
+        <span id="card-indicator">Card 1 of 3</span>
+        <button id="next-card" type="button">Next</button>
+      </footer>
+    </div>
+
+    <script>
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const indicator = document.getElementById("card-indicator");
+      const prevButton = document.getElementById("prev-card");
+      const nextButton = document.getElementById("next-card");
+      let currentIndex = 0;
+
+      const updateCard = (index) => {
+        cards[currentIndex].classList.remove("active");
+        currentIndex = (index + cards.length) % cards.length;
+        cards[currentIndex].classList.add("active");
+        indicator.textContent = `Card ${currentIndex + 1} of ${cards.length}`;
+      };
+
+      prevButton.addEventListener("click", () => updateCard(currentIndex - 1));
+      nextButton.addEventListener("click", () => updateCard(currentIndex + 1));
+    </script>
+  </body>
+</html>
