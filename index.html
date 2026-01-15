@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hypercard-Inspired Stack</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Hypercard-Inspired</p>
+          <h1>Card Stack</h1>
+          <p class="subtitle">
+            Build lightweight stacks of linked cards, just like the classics.
+          </p>
+        </div>
+        <div class="stack-controls">
+          <label class="stack-name">
+            Stack name
+            <input id="stackName" type="text" spellcheck="false" />
+          </label>
+          <div class="stack-actions">
+            <button id="exportBtn" type="button">Export</button>
+            <button id="importBtn" type="button">Import</button>
+            <button id="resetBtn" type="button">Reset</button>
+            <input
+              id="importInput"
+              type="file"
+              accept="application/json"
+              hidden
+            />
+          </div>
+          <p class="hint">Tip: use left and right arrows to navigate.</p>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="card-list-panel">
+          <div class="card-list-header">
+            <span>Cards</span>
+            <span id="cardCount" class="count-pill"></span>
+          </div>
+          <ul id="cardList" class="card-list" aria-label="Card list"></ul>
+        </aside>
+
+        <section class="card-panel">
+          <div class="card-meta">
+            <div class="meta-text">
+              Card <span id="cardIndex">1</span> of
+              <span id="cardTotal">1</span>
+            </div>
+            <div class="nav-buttons">
+              <button id="prevBtn" type="button">Previous</button>
+              <button id="nextBtn" type="button">Next</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <input
+              id="cardTitle"
+              class="card-title"
+              type="text"
+              placeholder="Card title"
+              spellcheck="false"
+            />
+            <textarea
+              id="cardBody"
+              class="card-body"
+              placeholder="Write your card text here..."
+              rows="12"
+            ></textarea>
+          </div>
+
+          <div class="card-actions">
+            <button id="newBtn" type="button">New card</button>
+            <button id="duplicateBtn" type="button">Duplicate</button>
+            <button id="deleteBtn" type="button">Delete</button>
+          </div>
+
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
